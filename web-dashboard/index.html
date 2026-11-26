@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magnet AXIOM 10 — Hybrid Forensic Orchestration Suite</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <div>
+        <h1>Magnet AXIOM 10 Hybrid Orchestration Suite</h1>
+        <p class="subtitle">Edge Node: Wortmann Terra Mobile 1776P (16 GB RAM Policy) &rarr; Remote/Cloud AXIOM Process Worker</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span id="badge-mode" class="badge badge-dry">EXECUTION: DRY_RUN</span>
+      <span id="badge-ram" class="badge badge-ok">Daemon RAM: -- MB / 150 MB</span>
+      <span id="badge-coc" class="badge badge-ok">CoC Ledger: VERIFIED</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. Pre-Configured 4-Tier Profile Switcher -->
+    <section class="card">
+      <div class="section-header">
+        <h2>1. Deployment-Profil (Alle 4 Stufen vorkonfiguriert &mdash; Sofort umschaltbar)</h2>
+        <span id="active-profile-pill" class="pill">Aktiv: FREE_OSS</span>
+      </div>
+      <div id="profile-cards" class="profile-grid"></div>
+
+      <!-- Interactive CUSTOM_FLEX Matrix -->
+      <div id="custom-flex-panel" class="custom-panel hidden">
+        <h3>Architecture &amp; Provider Matrix (<code>CUSTOM_FLEX</code>)</h3>
+        <div class="matrix-grid">
+          <label>Storage Backend
+            <select id="cf-storage"></select>
+          </label>
+          <label>Compute Backend
+            <select id="cf-compute"></select>
+          </label>
+          <label>VM Size Tier
+            <select id="cf-vmtier"></select>
+          </label>
+          <label>Tunnel / Mesh
+            <select id="cf-tunnel"></select>
+          </label>
+          <label>Examine Delivery Mode
+            <select id="cf-examine"></select>
+          </label>
+          <label>Magnet AXIOM License
+            <select id="cf-license"></select>
+          </label>
+        </div>
+        <div class="actions-row">
+          <button id="btn-apply-custom" class="btn btn-primary">Custom Matrix aktivieren &amp; speichern</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Live Telemetry Grid: Worker + Quota Guard + Cost Estimator -->
+    <section class="grid-3">
+      <div class="card">
+        <h2>2. Worker Live-Status</h2>
+        <div class="kv-list" id="worker-details"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <h2>3. Usage-Time Quota Guard</h2>
+          <span id="quota-status-pill" class="pill pill-ok">OK</span>
+        </div>
+        <div class="progress-label">
+          <span>Kontingent-Auslastung (Pre-Limit Trigger: <strong id="quota-threshold">85%</strong>)</span>
+          <strong id="quota-pct-text">0%</strong>
+        </div>
+        <div class="progress-track">
+          <div id="quota-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="kv-list compact" id="quota-details"></div>
+        <div class="actions-row">
+          <button id="btn-reset-quota" class="btn btn-ghost btn-sm">Quota zurücksetzen</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>4. FinOps Live-Kostenschätzer</h2>
+        <div class="big-metric" id="cost-hourly">0.00 EUR/h</div>
+        <div class="kv-list compact" id="cost-details"></div>
+      </div>
+    </section>
+
+    <!-- 3. Case Orchestration Controls & Paused Checkpoint Banner -->
+    <section class="card">
+      <div class="section-header">
+        <h2>5. Forensische Fall-Steuerung (AXIOM 10 Staged Processing)</h2>
+        <div class="case-input-row">
+          <label>Case ID:
+            <input type="text" id="input-case-id" value="CASE-2026-001" />
+          </label>
+          <label>Staging-Container:
+            <select id="select-evidence"></select>
+          </label>
+        </div>
+      </div>
+
+      <div id="paused-banner" class="alert-banner hidden">
+        <div>
+          <strong>Status: PAUSED_QUOTA_GUARD</strong> &mdash;
+          <span id="paused-banner-text"></span>
+        </div>
+        <button id="btn-resume-paused" class="btn btn-success">Resume Paused Job</button>
+      </div>
+
+      <div class="actions-row wrap">
+        <button id="btn-create-sample" class="btn btn-secondary">+ Sample .E01 erstellen</button>
+        <button id="btn-start-triage" class="btn btn-primary">Start Triage (TRIAGE_FAST)</button>
+        <button id="btn-start-deep" class="btn btn-primary">Start Full Processing (DEEP_FULL)</button>
+        <button id="btn-sim-quota" class="btn btn-warn">Test: Quota-Limit Pause simulieren</button>
+        <button id="btn-pause-now" class="btn btn-danger">Pause Now</button>
+        <button id="btn-open-examine" class="btn btn-accent">Open AXIOM Examine</button>
+      </div>
+
+      <!-- Active Case Upload & SHA-256 Verification Status -->
+      <div id="case-status-box" class="status-box">
+        <p class="muted">Noch kein Fall gestartet. Wähle ein Profil und starte Triage oder Full Processing.</p>
+      </div>
+
+      <!-- Examine Bridge Output -->
+      <div id="examine-output" class="code-box hidden"></div>
+    </section>
+
+    <!-- 4. Chain-of-Custody Audit Ledger -->
+    <section class="card">
+      <div class="section-header">
+        <h2>6. Chain-of-Custody Ledger (Append-Only SHA-256 Hash-Chain)</h2>
+        <div class="actions-row">
+          <button id="btn-export-html" class="btn btn-secondary btn-sm">CoC Report (.html)</button>
+          <button id="btn-export-md" class="btn btn-secondary btn-sm">CoC Report (.md)</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>UTC Zeit</th>
+              <th>Case ID</th>
+              <th>Event</th>
+              <th>Profil</th>
+              <th>Evidence / SHA-256</th>
+              <th>Worker / Pause-Resume</th>
+              <th>Kosten (EUR)</th>
+            </tr>
+          </thead>
+          <tbody id="coc-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
