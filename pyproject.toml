@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "axiom10-hybrid-suite"
+version = "1.0.0"
+description = "Local-Cloud Hybrid Forensic Orchestration Suite for Magnet AXIOM 10"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+    "python-dotenv>=1.0.1",
+    "typer>=0.12.5",
+    "rich>=13.9.0",
+    "httpx>=0.27.2",
+    "aiofiles>=24.1.0",
+    "watchdog>=5.0.0",
+    "psutil>=6.0.0",
+]
+
+[project.scripts]
+axiom-hybrid = "local_agent.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["local-agent"]
+
+[tool.pytest.ini_options]
+pythonpath = ["local-agent", "cloud-worker"]
+testpaths = ["tests"]
+addopts = "-v"

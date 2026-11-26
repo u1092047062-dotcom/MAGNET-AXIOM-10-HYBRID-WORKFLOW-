@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "default_profile": "FREE_OSS",
+  "profiles": {
+    "FREE_OSS": {
+      "id": "FREE_OSS",
+      "display_name": "Free & 100% Open-Source Stack",
+      "short_label": "FREE_OSS (0,00 EUR)",
+      "description": "Zero recurring cloud cost using OpenTofu, native WireGuard, self-hosted MinIO S3, rclone, and Wake-on-LAN secondary workstation or Free Cloud Tier.",
+      "storage_backend": "local_minio",
+      "compute_backend": "lan_wol_node",
+      "vm_size_tier": "standard_medium",
+      "tunnel_backend": "wireguard_native",
+      "examine_mode": "local_mfdb_pull",
+      "license_mode": "usb_over_ip_dongle",
+      "estimated_hourly_cost_eur": 0.0,
+      "estimated_egress_per_gb_eur": 0.0,
+      "supports_spot_eviction": false,
+      "immutable_worm_enabled": false,
+      "iac_path": "infra-iac/free-oss-minio-wol",
+      "recommended_use_case": "Zero-cost lab, secondary high-RAM workstation via LAN/WireGuard WoL, or Free Cloud credits"
+    },
+    "BUDGET_FINOPS": {
+      "id": "BUDGET_FINOPS",
+      "display_name": "Budget FinOps Cloud (Zero-Egress + Spot)",
+      "short_label": "BUDGET_FINOPS (~65% Ersparnis)",
+      "description": "Price-optimized cloud using Cloudflare R2 / Backblaze B2 zero-egress storage and AWS/Azure Spot VMs with automatic 2-minute eviction checkpointing.",
+      "storage_backend": "cloudflare_r2",
+      "compute_backend": "aws_spot",
+      "vm_size_tier": "standard_medium",
+      "tunnel_backend": "wireguard_native",
+      "examine_mode": "local_mfdb_pull",
+      "license_mode": "cloud_license_server",
+      "estimated_hourly_cost_eur": 0.42,
+      "estimated_egress_per_gb_eur": 0.0,
+      "supports_spot_eviction": true,
+      "immutable_worm_enabled": false,
+      "iac_path": "infra-iac/budget-spot-r2",
+      "recommended_use_case": "Regular forensic caseloads with strict budget caps and zero egress fees when pulling .mfdb locally"
+    },
+    "PRO_ENTERPRISE": {
+      "id": "PRO_ENTERPRISE",
+      "display_name": "Pro Enterprise & Court-Grade Compliance",
+      "short_label": "PRO_ENTERPRISE (WORM + 256 GB)",
+      "description": "Dedicated On-Demand 32-vCPU/256GB Windows VMs with NVMe RAID scratch, AWS S3 Object Lock / Azure Immutable WORM storage, Tailscale mesh, and Magnet CLS.",
+      "storage_backend": "aws_s3",
+      "compute_backend": "aws_ondemand",
+      "vm_size_tier": "heavy_pro",
+      "tunnel_backend": "tailscale",
+      "examine_mode": "remote_rdp_stream",
+      "license_mode": "cloud_license_server",
+      "estimated_hourly_cost_eur": 2.85,
+      "estimated_egress_per_gb_eur": 0.085,
+      "supports_spot_eviction": false,
+      "immutable_worm_enabled": true,
+      "iac_path": "infra-iac/pro-enterprise-worm",
+      "recommended_use_case": "Multi-terabyte urgent investigations requiring maximum carving/OCR/Magnet.AI speed and WORM chain-of-custody"
+    },
+    "CUSTOM_FLEX": {
+      "id": "CUSTOM_FLEX",
+      "display_name": "Custom Flex (Modular Mix-and-Match)",
+      "short_label": "CUSTOM_FLEX (Frei konfigurierbar)",
+      "description": "Independently mix and match storage, compute, VM tier, tunnel, Examine delivery mode, and Magnet AXIOM licensing per case.",
+      "storage_backend": "cloudflare_r2",
+      "compute_backend": "hetzner_dedicated",
+      "vm_size_tier": "standard_medium",
+      "tunnel_backend": "wireguard_native",
+      "examine_mode": "remote_rdp_stream",
+      "license_mode": "cloud_license_server",
+      "estimated_hourly_cost_eur": 0.65,
+      "estimated_egress_per_gb_eur": 0.0,
+      "supports_spot_eviction": false,
+      "immutable_worm_enabled": false,
+      "iac_path": "infra-iac/custom-flex",
+      "recommended_use_case": "Tailored hybrid workflows combining any storage, compute, tunnel, and license provider"
+    }
+  },
+  "component_catalog": {
+    "storage_backend": [
+      { "id": "local_minio", "label": "Self-Hosted MinIO (S3)", "egress_eur_per_gb": 0.0, "worm": false },
+      { "id": "cloudflare_r2", "label": "Cloudflare R2 (Zero-Egress)", "egress_eur_per_gb": 0.0, "worm": false },
+      { "id": "backblaze_b2", "label": "Backblaze B2 (Zero/Low-Egress)", "egress_eur_per_gb": 0.0, "worm": true },
+      { "id": "aws_s3", "label": "AWS S3 (Object Lock WORM)", "egress_eur_per_gb": 0.085, "worm": true },
+      { "id": "azure_blob", "label": "Azure Immutable Blob (WORM)", "egress_eur_per_gb": 0.08, "worm": true }
+    ],
+    "compute_backend": [
+      { "id": "lan_wol_node", "label": "LAN/WireGuard WoL Secondary Workstation (0 EUR)", "hourly_multiplier": 0.0, "spot": false },
+      { "id": "aws_spot", "label": "AWS EC2 Spot (r6i Series)", "hourly_multiplier": 0.32, "spot": true },
+      { "id": "aws_ondemand", "label": "AWS EC2 On-Demand (r6i Series)", "hourly_multiplier": 1.0, "spot": false },
+      { "id": "azure_spot", "label": "Azure Spot VM (Eds_v5 Series)", "hourly_multiplier": 0.34, "spot": true },
+      { "id": "azure_ondemand", "label": "Azure On-Demand VM (Eds_v5 Series)", "hourly_multiplier": 1.0, "spot": false },
+      { "id": "hetzner_dedicated", "label": "Hetzner Dedicated / Cloud Node", "hourly_multiplier": 0.25, "spot": false }
+    ],
+    "vm_size_tier": [
+      { "id": "triage_small", "label": "Triage Small (8 vCPU / 32 GB RAM)", "vcpu": 8, "ram_gb": 32, "base_hourly_eur": 0.72 },
+      { "id": "standard_medium", "label": "Standard Medium (16 vCPU / 64 GB RAM)", "vcpu": 16, "ram_gb": 64, "base_hourly_eur": 1.38 },
+      { "id": "heavy_pro", "label": "Heavy Pro (32 vCPU / 256 GB RAM + NVMe)", "vcpu": 32, "ram_gb": 256, "base_hourly_eur": 2.85 }
+    ],
+    "tunnel_backend": [
+      { "id": "wireguard_native", "label": "Native WireGuard Zero-Trust Mesh" },
+      { "id": "tailscale", "label": "Tailscale Zero-Trust Mesh" },
+      { "id": "ssh_tunnel", "label": "OpenSSH Port-Forwarding Tunnel" }
+    ],
+    "examine_mode": [
+      { "id": "remote_rdp_stream", "label": "Mode A: RemoteApp / RDP AXIOM Examine on Worker" },
+      { "id": "local_mfdb_pull", "label": "Mode B: Selective .mfdb Pull to Local AXIOM Examine" }
+    ],
+    "license_mode": [
+      { "id": "cloud_license_server", "label": "Magnet Cloud License Server (CLS)" },
+      { "id": "usb_over_ip_dongle", "label": "USB-over-IP Hardware Dongle Bridge (Terra 1776P)" }
+    ]
+  }
+}
